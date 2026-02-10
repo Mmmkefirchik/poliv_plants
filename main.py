@@ -1,4 +1,4 @@
-import  pygame,view,model,controller,time
+import  view,model,controller,time
 
 from view import risovka
 
@@ -8,10 +8,13 @@ from view import risovka
 while True:
 
 
+
     time.sleep(1/60)
 
     controller.controlling()
     view.risovka()
+
+
 
 
 
