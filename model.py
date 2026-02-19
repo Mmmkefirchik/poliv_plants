@@ -5,10 +5,11 @@ x=250
 
 grani1=pygame.Rect(0,700-x,x//2,x)
 grani2=pygame.Rect(x//2,700-x,x//2,x)
-water2=pygame.Rect(random.randint(0,x),0-x,random.randint(20,60),random.randint(20,60))
+water2=pygame.Rect(random.randint(0,x),0,random.randint(20,60),random.randint(20,60))
+
 
 def change_screen_size ():
-    global x,grani1,grani2
+    global x,grani1,grani2,water2
 
     x = random.randint(100, 500)
     pygame.display.set_mode([x, 700])
@@ -23,6 +24,55 @@ def change_screen_size ():
 
     grani1.height=x
     grani2.height=x
+
+def watering_can ():
+
+
+
+
+    water2.width = random.randint(0, x - 1)
+    water2.height = random.randint(0, 200)
+
+    water2.x = random.randint(0, x - water2.width)
+
+    water2.bottom = 0
+
+
+def the_journerey_of_a_drop():
+    global x
+    old_top=water2.top
+    old_bottom=water2.bottom
+    water2.y += 5
+
+
+    if water2.bottom >= 700 and water2.top<700:
+
+        prolet=water2.bottom-old_bottom
+
+        if prolet>=water2.bottom-700:
+            prolet=water2.bottom-700
+            x=x+prolet
+
+
+
+
+        if prolet>=700-old_top:
+            prolet=700-old_top
+            x=x+prolet
+
+        pygame.display.set_mode([x, 700])
+
+
+
+
+
+
+
+
+        
+
+
+
 
 
 
