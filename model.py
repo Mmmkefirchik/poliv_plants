@@ -5,7 +5,7 @@ x=250
 
 grani1=pygame.Rect(0,700-x,x//2,x)
 grani2=pygame.Rect(x//2,700-x,x//2,x)
-water2=pygame.Rect(random.randint(0,x),0,random.randint(20,60),random.randint(12,12))
+water2=pygame.Rect(random.randint(0,x),1,random.randint(20,60),random.randint(37,37))
 
 
 def change_screen_size ():
@@ -31,12 +31,12 @@ def watering_can ():
 
 
     water2.width = random.randint(0, x - 1)
-    water2.height = random.randint(12, 12)
+    water2.height = random.randint(37, 37)
     # SDFGHJKLJHGFDFGHJKHGFDTGGTGDGXXFJZXCDFGHJHGFDCFGHJHGFDFCVGBHNJHGFDXCFVGBHJUYTRFVBNJUYTGFVBNUYGB
 
     water2.x = random.randint(0, x - water2.width)
 
-    water2.bottom = 0
+    water2.top = 1
 
 
 def the_journerey_of_a_drop():
@@ -46,32 +46,21 @@ def the_journerey_of_a_drop():
     water2.y += 5
 
 
-    if water2.bottom >= 700 and water2.top<700:
-
-        prolet=water2.bottom-old_bottom
-        nepogruzhonnaya_chast=water2.height-(water2.bottom+700)
 
 
+    if water2.bottom >= 700 and water2.top<=700:
+
+        prolet=water2.bottom-old_bottom#5
 
 
-
-
-
-        if prolet>=water2.bottom-700:
+        if prolet>water2.bottom-700:
             x=x+water2.bottom-700
 
-        if nepogruzhonnaya_chast>prolet:
+        if water2.top<=700 and prolet<water2.bottom-700:
             x=x+prolet
 
-        if prolet>=700-old_top:
-            prolet=700-old_top
-            x=x+prolet
-
-
-
-
-
-
+        if prolet>700-old_top:
+            x=x+700-old_top
 
 
 

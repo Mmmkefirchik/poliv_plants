@@ -1,7 +1,7 @@
 import pygame,model,random
 
 pygame.time.set_timer(10001,10)
-pygame.time.set_timer(10002,3000)
+pygame.time.set_timer(10002,30000000)
 
 def controlling ():
 
